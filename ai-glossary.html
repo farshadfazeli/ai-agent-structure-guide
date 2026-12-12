@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-fa-title="واژه‌نامه هوش مصنوعی و سامانه‌های ایجنتی" data-en-title="AI & Agentic Systems Lexicon">واژه‌نامه هوش مصنوعی و سامانه‌های ایجنتی</title>
+    <!-- فونت‌های خوانا و استاندارد برای فارسی و انگلیسی -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* پالت رنگی بهینه‌شده برای پروژکتور (کنتراست بالا، بدون خیرگی) */
+            --bg-main: #F4F6F9;       /* پس‌زمینه اصلی (خاکستری بسیار روشن) */
+            --bg-card: #FFFFFF;       /* پس‌زمینه کارت‌ها */
+            --text-primary: #1E293B;  /* متن اصلی (سرمه‌ای/خاکستری تیره - خواناتر از مشکی مطلق) */
+            --text-secondary: #475569;/* متن ثانویه */
+            
+            --accent-en: #1D4ED8;     /* آبی عمیق برای انگلیسی */
+            --accent-fa: #047857;     /* سبز زمردی عمیق برای فارسی */
+            --accent-bg-en: #EFF6FF;  /* پس‌زمینه لایت برای برچسب انگلیسی */
+            --accent-bg-fa: #ECFDF5;  /* پس‌زمینه لایت برای برچسب فارسی */
+            
+            --border-color: #E2E8F0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: 18px; /* سایز بزرگتر برای خوانایی از فاصله دور */
+        }
+
+        /* هدر و عنوان اصلی */
+        .hero {
+            background: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+            color: #F8FAFC;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--accent-en);
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #CBD5E1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero .stats {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            font-size: 1rem;
+            color: #94A3B8;
+        }
+        .hero .stats span {
+            background: rgba(255,255,255,0.1);
+            padding: 6px 16px;
+            border-radius: 20px;
+        }
+
+        /* منوی ناوبری چسبان */
+        .nav-container {
+            position: sticky;
+            top: 64px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .nav-scroll {
+            display: flex;
+            overflow-x: auto;
+            padding: 15px 20px;
+            gap: 10px;
+            max-width: 1400px;
+            margin: 0 auto;
+            scrollbar-width: thin;
+        }
+        .nav-btn {
+            flex-shrink: 0;
+            padding: 10px 20px;
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        .nav-btn:hover {
+            background: var(--accent-en);
+            color: white;
+            border-color: var(--accent-en);
+        }
+
+        /* محتوای اصلی */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* عنوان فصل‌ها */
+        .chapter-header {
+            margin: 60px 0 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent-en);
+            display: flex;
+            align-items: baseline;
+            gap: 15px;
+        }
+        .chapter-header:first-of-type {
+            margin-top: 0;
+        }
+        .chapter-num {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-en);
+            background: var(--accent-bg-en);
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+        }
+        .chapter-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .chapter-title-en {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            direction: ltr;
+        }
+
+        /* کارت‌های واژه */
+        .term-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px 30px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .term-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .term-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .term-id {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            background: var(--bg-main);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .lang-block {
+            margin-bottom: 15px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-right: 4px solid;
+        }
+        .lang-block:last-child {
+            margin-bottom: 0;
+        }
+        .lang-block.en {
+            background: var(--accent-bg-en);
+            border-color: var(--accent-en);
+            direction: ltr;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+        }
+        .lang-block.fa {
+            background: var(--accent-bg-fa);
+            border-color: var(--accent-fa);
+            direction: rtl;
+            text-align: right;
+        }
+        .lang-badge {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .en .lang-badge { color: var(--accent-en); }
+        .fa .lang-badge { color: var(--accent-fa); }
+        
+        .lang-block p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+        }
+
+        /* باکس نکته پایانی */
+        .callout-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border: 2px solid #F59E0B;
+            border-radius: 12px;
+            padding: 25px 30px;
+            margin-top: 50px;
+            color: #78350F;
+            font-size: 1.1rem;
+            line-height: 2;
+        }
+        .callout-box strong {
+            color: #B45309;
+        }
+
+        /* فوتر */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 60px;
+        }
+
+        /* ریسپانسیو */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .chapter-title { font-size: 1.5rem; }
+            .term-title { font-size: 1.3rem; }
+            body { font-size: 16px; }
+            .lang-block p { font-size: 1rem; }
+            .nav-container { top: 58px; }
+        }
+    </style>
+</head>
+<body>
+    <div data-shared-header></div>
+
+    <header class="hero">
+        <h1>واژه‌نامه هوش مصنوعی و سامانه‌های ایجنتی</h1>
+        <p>AI & Agentic Systems Lexicon</p>
+        <div class="stats">
+            <span>۷۱ مدخل</span>
+            <span>۸ فصل</span>
+            <span>دوزبانه (EN ⇄ FA)</span>
+        </div>
+    </header>
+
+    <nav class="nav-container">
+        <div class="nav-scroll">
+            <a href="#ch1" class="nav-btn">۱. مفاهیم پایه</a>
+            <a href="#ch2" class="nav-btn">۲. پرامپت‌نویسی</a>
+            <a href="#ch3" class="nav-btn">۳. آموزش و همسوسازی</a>
+            <a href="#ch4" class="nav-btn">۴. ایجنت‌ها و هارنس</a>
+            <a href="#ch5" class="nav-btn">۵. بازیابی و حافظه</a>
+            <a href="#ch6" class="nav-btn">۶. چندوجهی</a>
+            <a href="#ch7" class="nav-btn">۷. ارزیابی و ایمنی</a>
+            <a href="#ch8" class="nav-btn">۸. زیرساخت</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- ================= CHAPTER 1 ================= -->
+        <section id="ch1">
+            <div class="chapter-header">
+                <div class="chapter-num">۱</div>
+                <div>
+                    <div class="chapter-title">مفاهیم پایه</div>
+                    <div class="chapter-title-en">Foundational Concepts</div>
+                </div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">1.01</span> LLM (Large Language Model)</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>A neural network trained on massive text corpora to predict the next token; the core engine behind ChatGPT, Claude, Gemini, etc.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>شبکه عصبی‌ای که روی حجم عظیمی از متن آموزش دیده تا توکن بعدی را پیش‌بینی کند؛ موتور اصلی ChatGPT، Claude، Gemini و مانند آن‌ها.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">1.02</span> Transformer</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>The neural network architecture (2017, "Attention Is All You Need") underlying nearly all modern LLMs.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>معماری شبکه عصبی (سال ۲۰۱۷، مقاله «Attention Is All You Need») که پایه‌ی تقریباً همه‌ی مدل‌های زبانی امروزی است.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">1.03</span> Token</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>The basic unit a model reads/writes — roughly ¾ of a word in English, but can be a character, subword, or whole word.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>واحد پایه‌ای که مدل می‌خواند/می‌نویسد — تقریباً معادل سه‌چهارم یک کلمه در انگلیسی، اما می‌تواند یک کاراکتر، بخشی از کلمه یا کل یک کلمه باشد.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">1.04</span> Tokenization</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>The process of splitting text into tokens before feeding it to the model.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>فرایند تقسیم متن به توکن‌ها پیش از ورود به مدل.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">1.05</span> Context window</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>The maximum number of tokens (input + output) a model can "see" at once in a single request.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>حداکثر تعداد توکن (ورودی + خروجی) که مدل در یک درخواست می‌تواند «ببیند».</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">1.06</span> Parameters / weights</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>The learned numerical values that encode what the model knows; "175B parameters" = 175 billion such numbers.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>مقادیر عددی آموخته‌شده‌ای که دانش مدل را رمزگذاری می‌کنند؛ مثلاً «۱۷۵ میلیارد پارامتر» یعنی همین تعداد عدد.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">1.07</span> Inference</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Running the trained model to generate output (as opposed to training it).</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>اجرای مدلِ آموزش‌دیده برای تولید خروجی (در مقابل آموزش دادن آن).</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">1.08</span> Pretraining</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>The initial phase where a model learns language/knowledge from huge unlabeled datasets.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>مرحله‌ی اولیه‌ای که مدل زبان/دانش را از داده‌های حجیم و بدون برچسب یاد می‌گیرد.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">1.09</span> Fine-tuning</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Further training a pretrained model on a smaller, targeted dataset to specialize its behavior.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>آموزش بیشترِ یک مدل از پیش‌آموزش‌دیده روی مجموعه‌داده‌ای کوچک‌تر و هدفمند برای تخصصی‌کردن رفتارش.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">1.10</span> Embeddings</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Numerical vector representations of text (or images) that capture semantic meaning; used for search, clustering, similarity.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>بازنمایی عددی (برداری) متن یا تصویر که معنای معنایی آن را ثبت می‌کند؛ برای جست‌وجو، خوشه‌بندی و سنجش شباهت به‌کار می‌رود.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">1.11</span> Hallucination</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>When a model generates plausible-sounding but false or fabricated information.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>زمانی که مدل اطلاعاتی باورپذیر اما نادرست یا ساختگی تولید می‌کند.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">1.12</span> Knowledge cutoff</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>The date after which a model has no training data, so it doesn't know later events.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>تاریخی که پس از آن مدل هیچ داده‌ی آموزشی‌ای ندارد و از رویدادهای بعد از آن خبر ندارد.</p></div>
+            </div>
+        </section>
+
+        <!-- ================= CHAPTER 2 ================= -->
+        <section id="ch2">
+            <div class="chapter-header">
+                <div class="chapter-num">۲</div>
+                <div>
+                    <div class="chapter-title">پرامپت‌نویسی و تعامل</div>
+                    <div class="chapter-title-en">Prompting & Interaction</div>
+                </div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">2.01</span> Prompt</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>The input text you give a model.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>متن ورودی‌ای که به مدل می‌دهید.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">2.02</span> System prompt</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>A special instruction set (often hidden from the end user) that shapes the model's persona, rules, and behavior for the whole conversation.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>مجموعه دستورالعمل خاصی (اغلب پنهان از کاربر نهایی) که شخصیت، قوانین و رفتار مدل را برای کل گفتگو شکل می‌دهد.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">2.03</span> Zero-shot / Few-shot prompting</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Giving the model zero, one, or a few examples in the prompt to guide its output format/behavior.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>دادن صفر، یک یا چند مثال در پرامپت برای هدایت قالب/رفتار خروجی مدل.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">2.04</span> Chain-of-thought (CoT)</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Prompting the model to reason step-by-step before answering, improving accuracy on complex tasks.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>وادار کردن مدل به استدلال گام‌به‌گام پیش از پاسخ نهایی، برای بهبود دقت در وظایف پیچیده.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">2.05</span> Prompt engineering</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>The discipline of designing prompts (structure, examples, constraints) to reliably get the output you want.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>تخصصِ طراحی پرامپت (ساختار، مثال‌ها، محدودیت‌ها) برای گرفتن خروجی دلخواه به‌طور قابل‌اعتماد.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">2.06</span> In-context learning</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>The model "learning" a task purely from examples/instructions in the current prompt, without weight updates.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>«یادگیریِ» مدل از یک وظیفه صرفاً از روی مثال‌ها/دستورالعمل‌های موجود در پرامپت فعلی، بدون تغییر وزن‌ها.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">2.07</span> Prompt injection</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>An attack where malicious instructions are hidden in input data to hijack the model's behavior.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>حمله‌ای که در آن دستورهای مخرب در داده‌ی ورودی (یک صفحه وب، سند و...) پنهان می‌شوند تا رفتار مدل را ربوده کنند.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">2.08</span> Jailbreak</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>A prompt crafted to bypass a model's safety guardrails.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>پرامپتی که برای دور زدن حفاظ‌های ایمنی مدل طراحی شده است.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">2.09</span> Structured output / JSON mode</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Constraining the model to output valid JSON or another defined schema instead of free text.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>محدود کردن مدل به تولید JSON معتبر یا قالب مشخص دیگر به‌جای متن آزاد.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">2.10</span> Prompt caching</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Reusing a cached, already-processed portion of a long prompt across requests to cut cost/latency.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>استفاده‌ی مجدد از بخشی از یک پرامپت طولانی که قبلاً پردازش شده (مثلاً یک system prompt) در درخواست‌های بعدی، برای کاهش هزینه و تأخیر.</p></div>
+            </div>
+        </section>
+
+        <!-- ================= CHAPTER 3 ================= -->
+        <section id="ch3">
+            <div class="chapter-header">
+                <div class="chapter-num">۳</div>
+                <div>
+                    <div class="chapter-title">آموزش و همسوسازی</div>
+                    <div class="chapter-title-en">Training & Alignment</div>
+                </div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">3.01</span> SFT (Supervised Fine-Tuning)</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Training a model on curated input→output examples to teach a specific behavior.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>آموزش مدل روی جفت‌های ورودی→خروجیِ گردآوری‌شده برای یاددادن یک رفتار خاص.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">3.02</span> RLHF (Reinforcement Learning from Human Feedback)</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Fine-tuning a model using human preference rankings of its outputs to make it more helpful/safe.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>تنظیم دقیق مدل با استفاده از رتبه‌بندی ترجیحات انسانی روی خروجی‌ها، برای مفیدتر/ایمن‌ترکردن آن.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">3.03</span> RLAIF</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Same idea as RLHF, but AI-generated feedback replaces (some) human feedback.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>مشابه RLHF، اما بازخورد تولیدشده توسط هوش مصنوعی جای (بخشی از) بازخورد انسانی را می‌گیرد.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">3.04</span> Constitutional AI</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>An alignment technique (Anthropic) where the model critiques/revises its own outputs against a set of written principles.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>تکنیک همسوسازی (از Anthropic) که در آن مدل خروجی‌های خودش را در برابر مجموعه‌ای از اصول نوشته‌شده نقد و اصلاح می‌کند.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">3.05</span> DPO (Direct Preference Optimization)</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>A simpler alternative to RLHF that directly optimizes on preference data without a separate reward model.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>جایگزینی ساده‌تر برای RLHF که مستقیماً روی داده‌های ترجیحی بهینه‌سازی می‌کند، بدون نیاز به مدل پاداش جداگانه.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">3.06</span> Instruction tuning</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Fine-tuning a base model to follow natural-language instructions well.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>تنظیم دقیق یک مدل پایه تا دستورهای زبان طبیعی را به‌خوبی دنبال کند.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">3.07</span> Alignment</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>The broad effort to make a model's behavior match human intentions and values.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>تلاش گسترده برای هم‌راستاکردن رفتار مدل با اهداف و ارزش‌های انسانی.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">3.08</span> Distillation</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Training a smaller "student" model to mimic a larger "teacher" model's outputs, for efficiency.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>آموزش یک مدلِ «دانش‌آموزِ» کوچک‌تر برای تقلید خروجی‌های یک مدلِ «معلمِ» بزرگ‌تر، به‌منظور کارایی بیشتر.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">3.09</span> LoRA / QLoRA</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Parameter-efficient fine-tuning methods that update small "adapter" layers instead of the full model.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>روش‌های تنظیم‌دقیق کم‌هزینه که به‌جای کل مدل، فقط لایه‌های «آداپتور» کوچکی را به‌روزرسانی می‌کنند.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">3.10</span> PEFT (Parameter-Efficient Fine-Tuning)</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Umbrella term for techniques (like LoRA) that fine-tune models cheaply by touching only a subset of weights.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>اصطلاح چتری برای تکنیک‌هایی (مثل LoRA) که مدل را با دست‌زدن به بخش کوچکی از وزن‌ها، ارزان تنظیم دقیق می‌کنند.</p></div>
+            </div>
+        </section>
+
+        <!-- ================= CHAPTER 4 ================= -->
+        <section id="ch4">
+            <div class="chapter-header">
+                <div class="chapter-num">۴</div>
+                <div>
+                    <div class="chapter-title">ایجنت‌ها، ابزارها و هارنس‌ها</div>
+                    <div class="chapter-title-en">Agents, Tools & Harnesses</div>
+                </div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">4.01</span> Agent</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>An LLM wrapped in a loop that can plan, take actions (via tools), observe results, and iterate — rather than just answering once.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>یک LLM که درون یک حلقه قرار گرفته و می‌تواند برنامه‌ریزی کند، اقدام (از طریق ابزار) انجام دهد، نتیجه را مشاهده و تکرار کند.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">4.02</span> Harness</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>The surrounding software/infra that turns a raw model into an agent: manages the loop, tool calls, context, memory, and environment.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>نرم‌افزار/زیرساخت پیرامونی‌ای که یک مدل خام را به ایجنت تبدیل می‌کند: مدیریت حلقه، فراخوانی ابزار، context و حافظه، و محیط اجرا.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">4.03</span> Agentic loop</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>The core cycle: model reasons → decides on an action/tool call → harness executes it → result is fed back → repeat until done.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>چرخه‌ی اصلی: مدل استدلال می‌کند ← تصمیم به اقدام/فراخوانی ابزار می‌گیرد ← هارنس آن را اجرا می‌کند ← نتیجه بازخورانده می‌شود ← تکرار تا پایان کار.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">4.04</span> Tool use / Function calling</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Giving the model a defined set of callable functions (with schemas) it can invoke — e.g., "run_bash", "search_web", "edit_file".</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>در اختیار مدل قرار دادن مجموعه‌ای از توابع قابل‌فراخوانی (با schema مشخص) — مثل «run_bash»، «search_web»، «edit_file».</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">4.05</span> ReAct pattern</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>"Reason + Act" — a prompting pattern where the model alternates between reasoning text and tool actions.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>الگوی «استدلال + اقدام» — الگوی پرامپتی که در آن مدل بین متن استدلال و اقدام‌های ابزاری جابه‌جا می‌شود.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">4.06</span> Orchestration</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Coordinating multiple steps, tools, or agents to complete a larger task.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>هماهنگ‌کردن چند مرحله، ابزار یا ایجنت برای تکمیل یک وظیفه‌ی بزرگ‌تر.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">4.07</span> Autonomy level</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>How much a task is done without human confirmation — e.g., "ask before every file edit" vs. "run fully unattended."</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>میزانی که یک وظیفه بدون تأیید انسانی انجام می‌شود — مثلاً «قبل از هر ویرایش فایل بپرس» در برابر «کاملاً بدون نظارت اجرا شو».</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">4.08</span> Sandbox</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>An isolated execution environment (container/VM) where an agent can safely run code without risking the host system.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>محیط اجرای ایزوله (کانتینر/ماشین مجازی) که ایجنت می‌تواند در آن کد را بدون خطر برای سیستم اصلی اجرا کند.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">4.09</span> Skill / Skill file</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>A reusable, packaged set of instructions, conventions, or workflows that an agent loads to handle a specific type of task consistently.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>مجموعه‌ای قابل استفاده‌ی مجدد از دستورالعمل‌ها، قراردادها یا گردش‌کارها که ایجنت برای برخورد یکسان با نوع خاصی از وظیفه بارگذاری می‌کند.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">4.10</span> MCP (Model Context Protocol)</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>An open standard (Anthropic) for connecting AI models/agents to external tools, data sources, and services in a consistent way.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>استانداردی باز (از Anthropic) برای اتصال مدل‌ها/ایجنت‌ها به ابزارها، منابع داده و سرویس‌های خارجی به شکلی یکپارچه.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">4.11</span> Context management</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>How a harness keeps a long-running agent session within the model's context window — summarizing, pruning, or offloading older history.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>روشی که هارنس با آن یک نشست ایجنتی طولانی را در محدوده‌ی context window مدل نگه می‌دارد.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">4.12</span> Human-in-the-loop</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>A workflow where a human approves/reviews agent actions at key checkpoints instead of full autonomy.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>گردش‌کاری که در آن انسان در نقاط کلیدی، اقدامات ایجنت را تأیید/بازبینی می‌کند به‌جای خودمختاری کامل.</p></div>
+            </div>
+        </section>
+
+        <!-- ================= CHAPTER 5 ================= -->
+        <section id="ch5">
+            <div class="chapter-header">
+                <div class="chapter-num">۵</div>
+                <div>
+                    <div class="chapter-title">بازیابی، پایه‌سازی و حافظه</div>
+                    <div class="chapter-title-en">Retrieval, Grounding & Memory</div>
+                </div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">5.01</span> RAG (Retrieval-Augmented Generation)</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Fetching relevant external documents/data at query time and feeding them into the prompt so the model answers with grounded, current information.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>واکشی اسناد/داده‌های خارجی مرتبط در زمان پرسش و افزودن آن‌ها به پرامپت، تا مدل با اطلاعات مستند و به‌روز پاسخ دهد.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">5.02</span> Vector database</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>A database (e.g., Pinecone, Weaviate, pgvector) optimized for storing embeddings and doing fast similarity search.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>پایگاه‌داده‌ای (مانند Pinecone، Weaviate، pgvector) بهینه‌شده برای ذخیره‌ی embedding و انجام جست‌وجوی شباهت سریع.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">5.03</span> Semantic search</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Searching by meaning (via embeddings) rather than exact keyword matching.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>جست‌وجو بر اساس معنا (از طریق embedding) به‌جای تطبیق دقیق کلیدواژه.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">5.04</span> Chunking</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Splitting long documents into smaller pieces before embedding/indexing them for retrieval.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>تقسیم اسناد طولانی به قطعات کوچک‌تر پیش از embedding و ایندکس‌کردن برای بازیابی.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">5.05</span> Reranking</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>A second-pass model that reorders retrieved results by relevance before they're used.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>یک مدلِ گذر دومی که نتایج بازیابی‌شده را پیش از استفاده، بر اساس میزان ربط دوباره مرتب می‌کند.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">5.06</span> Grounding</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Anchoring model output in verifiable external data (search results, documents) to reduce hallucination.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>مستندسازی خروجی مدل بر پایه‌ی داده‌های خارجی قابل‌راستی‌آزمایی (نتایج جست‌وجو، اسناد) برای کاهش hallucination.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">5.07</span> Knowledge base</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>The underlying corpus of documents/data a RAG system retrieves from.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>مجموعه‌ی زیرین اسناد/داده‌هایی که سیستم RAG از آن بازیابی می‌کند.</p></div>
+            </div>
+        </section>
+
+        <!-- ================= CHAPTER 6 ================= -->
+        <section id="ch6">
+            <div class="chapter-header">
+                <div class="chapter-num">۶</div>
+                <div>
+                    <div class="chapter-title">چندوجهی و تولید محتوا</div>
+                    <div class="chapter-title-en">Multimodal & Generation</div>
+                </div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">6.01</span> Multimodal model</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>A model that handles more than one data type — text, images, audio, video — in input and/or output.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>مدلی که بیش از یک نوع داده — متن، تصویر، صدا، ویدئو — را در ورودی و/یا خروجی مدیریت می‌کند.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">6.02</span> Vision-language model (VLM)</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>A multimodal model that can interpret images alongside text.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>مدل چندوجهی‌ای که می‌تواند تصاویر را همراه با متن تفسیر کند.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">6.03</span> Diffusion model</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>A generative model architecture (used for image generation, e.g., Stable Diffusion, Midjourney) that denoises random noise into an image step by step.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>معماری مدل مولد (برای تولید تصویر، مثل Stable Diffusion، Midjourney) که نویز تصادفی را گام‌به‌گام به تصویر تبدیل می‌کند.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">6.04</span> Text-to-image / Image-to-text</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Generating images from text descriptions, or describing/extracting text from images.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>تولید تصویر از توصیف متنی، یا توصیف/استخراج متن از تصویر.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">6.05</span> ASR (Automatic Speech Recognition)</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Speech-to-text.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>تبدیل گفتار به متن.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">6.06</span> TTS (Text-to-Speech)</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Text-to-audio/voice synthesis.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>تبدیل متن به صدا/گفتار.</p></div>
+            </div>
+        </section>
+
+        <!-- ================= CHAPTER 7 ================= -->
+        <section id="ch7">
+            <div class="chapter-header">
+                <div class="chapter-num">۷</div>
+                <div>
+                    <div class="chapter-title">ارزیابی و ایمنی</div>
+                    <div class="chapter-title-en">Evaluation & Safety</div>
+                </div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">7.01</span> Benchmark</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>A standardized test set used to measure and compare model performance (e.g., MMLU, HumanEval, SWE-bench).</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>مجموعه‌آزمون استاندارد برای سنجش و مقایسه‌ی عملکرد مدل‌ها (مثل MMLU، HumanEval، SWE-bench).</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">7.02</span> Eval</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Short for "evaluation" — a structured test of model or agent performance on a task, often automated.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>مخفف «evaluation» — آزمون ساختاریافته‌ی عملکرد مدل یا ایجنت روی یک وظیفه، اغلب به‌صورت خودکار.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">7.03</span> LLM-as-judge</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Using one LLM to grade/score another model's outputs, instead of (or alongside) human raters.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>استفاده از یک LLM برای نمره‌دادن به خروجی‌های مدل دیگر، به‌جای (یا در کنار) داوران انسانی.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">7.04</span> Perplexity</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>A statistical measure of how "surprised" a model is by text — lower means better prediction/fit.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>معیاری آماری از میزان «شگفت‌زدگی» مدل نسبت به یک متن — عدد کمتر یعنی پیش‌بینی/تطابق بهتر.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">7.05</span> Red-teaming</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Deliberately probing a model for harmful, unsafe, or exploitable behavior to find and fix weaknesses.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>کاوش عمدی در مدل برای یافتن رفتارهای مضر، ناایمن یا قابل‌سوءاستفاده، به‌منظور شناسایی و رفع نقاط ضعف.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">7.06</span> Model card</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>A document accompanying a released model that describes its capabilities, limitations, training data, and intended use.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>سندی همراه با انتشار مدل که قابلیت‌ها، محدودیت‌ها، داده‌های آموزشی و کاربرد مورد نظر آن را شرح می‌دهد.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">7.07</span> Responsible scaling policy (RSP)</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>A framework (used by labs like Anthropic) defining safety commitments tied to a model's capability level.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>چارچوبی (استفاده‌شده در آزمایشگاه‌هایی مثل Anthropic) که تعهدات ایمنی را به سطح توانمندی مدل پیوند می‌دهد.</p></div>
+            </div>
+        </section>
+
+        <!-- ================= CHAPTER 8 ================= -->
+        <section id="ch8">
+            <div class="chapter-header">
+                <div class="chapter-num">۸</div>
+                <div>
+                    <div class="chapter-title">زیرساخت و استقرار</div>
+                    <div class="chapter-title-en">Infrastructure & Deployment</div>
+                </div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">8.01</span> API endpoint</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>The URL/interface you call to send requests to a model (e.g., `/v1/messages`).</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>آدرس/رابطی که برای ارسال درخواست به مدل فراخوانی می‌کنید (مثلاً `/v1/messages`).</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">8.02</span> Streaming</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Receiving the model's output incrementally (token by token) instead of waiting for the full response.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>دریافت خروجی مدل به‌صورت تدریجی (توکن‌به‌توکن) به‌جای انتظار برای پاسخ کامل.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">8.03</span> Batch inference</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Processing many requests together (often at lower cost, higher latency) rather than one at a time.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>پردازش گروهی چند درخواست با هم (اغلب با هزینه‌ی کمتر، تأخیر بیشتر) به‌جای پردازش یکی‌یکی.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">8.04</span> Quantization</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Reducing the numerical precision of model weights (e.g., FP16 → INT8/INT4) to shrink size and speed up inference, at some accuracy cost.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>کاهش دقت عددی وزن‌های مدل (مثلاً FP16 ← INT8/INT4) برای کوچک‌کردن حجم و سریع‌ترکردن inference، با هزینه‌ای اندک در دقت.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">8.05</span> Model serving</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>The infrastructure layer that hosts a model and handles incoming inference requests at scale.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>لایه‌ی زیرساختی‌ای که مدل را میزبانی و درخواست‌های inference ورودی را در مقیاس مدیریت می‌کند.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">8.06</span> Rate limit / Token limit</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>Caps on how many requests or tokens you can send in a given time window, or per single request.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>محدودیت تعداد درخواست یا توکن در یک بازه‌ی زمانی مشخص، یا در هر درخواست.</p></div>
+            </div>
+
+            <div class="term-card">
+                <div class="term-title"><span class="term-id">8.07</span> GPU/TPU</div>
+                <div class="lang-block en"><span class="lang-badge">EN</span><p>The specialized hardware (parallel processors) used to train and run large models efficiently.</p></div>
+                <div class="lang-block fa"><span class="lang-badge">FA</span><p>سخت‌افزار تخصصی (پردازنده‌های موازی) که برای آموزش و اجرای کارآمد مدل‌های بزرگ به‌کار می‌رود.</p></div>
+            </div>
+        </section>
+
+        <!-- ================= CALLOUT NOTE ================= -->
+        <div class="callout-box">
+            <strong>💡 نکته‌ای درباره کارِ شما:</strong><br>
+            با توجه به کاری که با OpenCode، فایل‌های اسکیل و گردش‌کارهای ایجنت کدنویسی انجام داده‌اید، <strong>فصل ۰۴ (ایجنت‌ها، ابزارها و هارنس‌ها)</strong> همان لایه‌ای است که «harness»، «MCP»، «agentic loop» و «context compaction» در آن جای دارند.
+        </div>
+
+    </main>
+
+    <footer>
+        <p>طراحی‌شده برای ارائه روی پروژکتور | واژه‌نامه دوزبانه هوش مصنوعی و سامانه‌های ایجنتی</p>
+    </footer>
+
+    <div data-shared-footer></div>
+    <script src="app.js"></script>
+</body>
+</html>
+
