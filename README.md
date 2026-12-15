@@ -1,6 +1,6 @@
 # AI Agent Structure Guide
 
-An interactive, bilingual (Persian / English) learning hub for understanding how an AI Agent project is structured. It covers the role of each Markdown file in an Agent project, the difference between a Workflow and a Skill, and includes a 20-question quiz with instant feedback.
+An interactive, bilingual (Persian / English) learning hub for understanding how an AI Agent project is structured. It covers the role of each Markdown file in an Agent project, the difference between a Workflow and a Skill, and includes a 120-question quiz with instant feedback.
 
 This repository is a personal rewrite and summary of concepts I learned from an AI Agent course. I built it to review the material properly and to have a clean reference I can go back to. It is not the official course content.
 
