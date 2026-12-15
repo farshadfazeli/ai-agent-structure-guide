@@ -214,6 +214,12 @@
             direction: rtl;
             text-align: right;
         }
+        /* The shared language switch controls the complete glossary view. */
+        html[dir="rtl"] .lang-block.en,
+        html[dir="rtl"] .chapter-title-en { display: none !important; }
+        html[dir="ltr"] .lang-block.fa,
+        html[dir="ltr"] .chapter-title { display: none !important; }
+        html[dir="ltr"] .chapter-title-en { display: block; }
         .lang-badge {
             font-size: 0.85rem;
             font-weight: 700;
@@ -271,25 +277,25 @@
     <div data-shared-header></div>
 
     <header class="hero">
-        <h1>واژه‌نامه هوش مصنوعی و سامانه‌های ایجنتی</h1>
-        <p>AI & Agentic Systems Lexicon</p>
+        <h1 data-fa="واژه‌نامه هوش مصنوعی و سامانه‌های ایجنتی" data-en="AI & Agentic Systems Lexicon">واژه‌نامه هوش مصنوعی و سامانه‌های ایجنتی</h1>
+        <p data-fa="واژه‌نامهٔ جامع اصطلاحات هوش مصنوعی و سامانه‌های ایجنتی" data-en="A comprehensive glossary of AI and agentic-systems terminology">واژه‌نامهٔ جامع اصطلاحات هوش مصنوعی و سامانه‌های ایجنتی</p>
         <div class="stats">
-            <span>۷۱ مدخل</span>
-            <span>۸ فصل</span>
-            <span>دوزبانه (EN ⇄ FA)</span>
+            <span data-fa="۷۱ مدخل" data-en="71 entries">۷۱ مدخل</span>
+            <span data-fa="۸ فصل" data-en="8 chapters">۸ فصل</span>
+            <span data-fa="دوزبانه (EN ⇄ FA)" data-en="Bilingual (EN ⇄ FA)">دوزبانه (EN ⇄ FA)</span>
         </div>
     </header>
 
     <nav class="nav-container">
         <div class="nav-scroll">
-            <a href="#ch1" class="nav-btn">۱. مفاهیم پایه</a>
-            <a href="#ch2" class="nav-btn">۲. پرامپت‌نویسی</a>
-            <a href="#ch3" class="nav-btn">۳. آموزش و همسوسازی</a>
-            <a href="#ch4" class="nav-btn">۴. ایجنت‌ها و هارنس</a>
-            <a href="#ch5" class="nav-btn">۵. بازیابی و حافظه</a>
-            <a href="#ch6" class="nav-btn">۶. چندوجهی</a>
-            <a href="#ch7" class="nav-btn">۷. ارزیابی و ایمنی</a>
-            <a href="#ch8" class="nav-btn">۸. زیرساخت</a>
+            <a href="#ch1" class="nav-btn" data-fa="۱. مفاهیم پایه" data-en="1. Foundational Concepts">۱. مفاهیم پایه</a>
+            <a href="#ch2" class="nav-btn" data-fa="۲. پرامپت‌نویسی" data-en="2. Prompting & Interaction">۲. پرامپت‌نویسی</a>
+            <a href="#ch3" class="nav-btn" data-fa="۳. آموزش و همسوسازی" data-en="3. Training & Alignment">۳. آموزش و همسوسازی</a>
+            <a href="#ch4" class="nav-btn" data-fa="۴. ایجنت‌ها و هارنس" data-en="4. Agents, Tools & Harnesses">۴. ایجنت‌ها و هارنس</a>
+            <a href="#ch5" class="nav-btn" data-fa="۵. بازیابی و حافظه" data-en="5. Retrieval, Grounding & Memory">۵. بازیابی و حافظه</a>
+            <a href="#ch6" class="nav-btn" data-fa="۶. چندوجهی" data-en="6. Multimodal & Generation">۶. چندوجهی</a>
+            <a href="#ch7" class="nav-btn" data-fa="۷. ارزیابی و ایمنی" data-en="7. Evaluation & Safety">۷. ارزیابی و ایمنی</a>
+            <a href="#ch8" class="nav-btn" data-fa="۸. زیرساخت" data-en="8. Infrastructure & Deployment">۸. زیرساخت</a>
         </div>
     </nav>
 
@@ -298,7 +304,7 @@
         <!-- ================= CHAPTER 1 ================= -->
         <section id="ch1">
             <div class="chapter-header">
-                <div class="chapter-num">۱</div>
+                <div class="chapter-num" data-fa="۱" data-en="1">۱</div>
                 <div>
                     <div class="chapter-title">مفاهیم پایه</div>
                     <div class="chapter-title-en">Foundational Concepts</div>
@@ -381,7 +387,7 @@
         <!-- ================= CHAPTER 2 ================= -->
         <section id="ch2">
             <div class="chapter-header">
-                <div class="chapter-num">۲</div>
+                <div class="chapter-num" data-fa="۲" data-en="2">۲</div>
                 <div>
                     <div class="chapter-title">پرامپت‌نویسی و تعامل</div>
                     <div class="chapter-title-en">Prompting & Interaction</div>
@@ -452,7 +458,7 @@
         <!-- ================= CHAPTER 3 ================= -->
         <section id="ch3">
             <div class="chapter-header">
-                <div class="chapter-num">۳</div>
+                <div class="chapter-num" data-fa="۳" data-en="3">۳</div>
                 <div>
                     <div class="chapter-title">آموزش و همسوسازی</div>
                     <div class="chapter-title-en">Training & Alignment</div>
@@ -523,7 +529,7 @@
         <!-- ================= CHAPTER 4 ================= -->
         <section id="ch4">
             <div class="chapter-header">
-                <div class="chapter-num">۴</div>
+                <div class="chapter-num" data-fa="۴" data-en="4">۴</div>
                 <div>
                     <div class="chapter-title">ایجنت‌ها، ابزارها و هارنس‌ها</div>
                     <div class="chapter-title-en">Agents, Tools & Harnesses</div>
@@ -606,7 +612,7 @@
         <!-- ================= CHAPTER 5 ================= -->
         <section id="ch5">
             <div class="chapter-header">
-                <div class="chapter-num">۵</div>
+                <div class="chapter-num" data-fa="۵" data-en="5">۵</div>
                 <div>
                     <div class="chapter-title">بازیابی، پایه‌سازی و حافظه</div>
                     <div class="chapter-title-en">Retrieval, Grounding & Memory</div>
@@ -659,7 +665,7 @@
         <!-- ================= CHAPTER 6 ================= -->
         <section id="ch6">
             <div class="chapter-header">
-                <div class="chapter-num">۶</div>
+                <div class="chapter-num" data-fa="۶" data-en="6">۶</div>
                 <div>
                     <div class="chapter-title">چندوجهی و تولید محتوا</div>
                     <div class="chapter-title-en">Multimodal & Generation</div>
@@ -706,7 +712,7 @@
         <!-- ================= CHAPTER 7 ================= -->
         <section id="ch7">
             <div class="chapter-header">
-                <div class="chapter-num">۷</div>
+                <div class="chapter-num" data-fa="۷" data-en="7">۷</div>
                 <div>
                     <div class="chapter-title">ارزیابی و ایمنی</div>
                     <div class="chapter-title-en">Evaluation & Safety</div>
@@ -759,7 +765,7 @@
         <!-- ================= CHAPTER 8 ================= -->
         <section id="ch8">
             <div class="chapter-header">
-                <div class="chapter-num">۸</div>
+                <div class="chapter-num" data-fa="۸" data-en="8">۸</div>
                 <div>
                     <div class="chapter-title">زیرساخت و استقرار</div>
                     <div class="chapter-title-en">Infrastructure & Deployment</div>
@@ -811,17 +817,26 @@
 
         <!-- ================= CALLOUT NOTE ================= -->
         <div class="callout-box">
-            <strong>💡 نکته‌ای درباره کارِ شما:</strong><br>
-            با توجه به کاری که با OpenCode، فایل‌های اسکیل و گردش‌کارهای ایجنت کدنویسی انجام داده‌اید، <strong>فصل ۰۴ (ایجنت‌ها، ابزارها و هارنس‌ها)</strong> همان لایه‌ای است که «harness»، «MCP»، «agentic loop» و «context compaction» در آن جای دارند.
+            <strong data-fa="💡 نکته‌ای درباره کارِ شما:" data-en="💡 A note about your work:">💡 نکته‌ای درباره کارِ شما:</strong><br>
+            <span data-fa="با توجه به کاری که با OpenCode، فایل‌های اسکیل و گردش‌کارهای ایجنت کدنویسی انجام داده‌اید، فصل ۰۴ (ایجنت‌ها، ابزارها و هارنس‌ها) همان لایه‌ای است که harness، MCP، agentic loop و context compaction در آن جای دارند." data-en="Based on your work with OpenCode, skill files, and coding-agent workflows, Chapter 04 (Agents, Tools & Harnesses) is where harnesses, MCP, agentic loops, and context compaction belong.">با توجه به کاری که با OpenCode، فایل‌های اسکیل و گردش‌کارهای ایجنت کدنویسی انجام داده‌اید، فصل ۰۴ (ایجنت‌ها، ابزارها و هارنس‌ها) همان لایه‌ای است که harness، MCP، agentic loop و context compaction در آن جای دارند.</span>
         </div>
 
     </main>
 
     <footer>
-        <p>طراحی‌شده برای ارائه روی پروژکتور | واژه‌نامه دوزبانه هوش مصنوعی و سامانه‌های ایجنتی</p>
+        <p data-fa="طراحی‌شده برای ارائه روی پروژکتور | واژه‌نامه دوزبانه هوش مصنوعی و سامانه‌های ایجنتی" data-en="Designed for projection | Bilingual AI and agentic-systems glossary">طراحی‌شده برای ارائه روی پروژکتور | واژه‌نامه دوزبانه هوش مصنوعی و سامانه‌های ایجنتی</p>
     </footer>
 
     <div data-shared-footer></div>
+    <script>
+      window.changeLanguage = function (language) {
+        const english = language === 'en';
+        document.querySelectorAll('.lang-block.en').forEach((el) => { el.hidden = !english; });
+        document.querySelectorAll('.lang-block.fa').forEach((el) => { el.hidden = english; });
+        document.querySelectorAll('.chapter-title-en').forEach((el) => { el.hidden = !english; });
+        document.querySelectorAll('.chapter-title').forEach((el) => { el.hidden = english; });
+      };
+    </script>
     <script src="app.js"></script>
 </body>
 </html>
